@@ -10,6 +10,16 @@ Try the deployed application here:
 
 Enter property details and get an estimated house price instantly!
 
+## 📸 Application Screenshots
+
+### 1. Application Interface
+
+![Application Interface](screenshots/app-interface.png)
+
+### 2. House Price Prediction Result
+
+![Prediction Result](screenshots/prediction-result.png)
+
 ## 📌 Project Overview
 
 The objective of this project is to build a Machine Learning model that estimates house prices in Bengaluru using historical housing data.
@@ -46,6 +56,10 @@ Bengaluru-house-price-prediction/
 ├── data/
 │   └── Bengaluru_House_Data.csv
 │
+├── screenshots/
+│   ├── app-interface.png
+│   └── prediction-result.png
+│
 ├── app.py
 ├── train_house_price_model.py
 ├── house_price_utils.py
@@ -53,8 +67,8 @@ Bengaluru-house-price-prediction/
 ├── requirements.txt
 ├── README.md
 │
-└── residuals_vs_predicted.png
-    residual_distribution.png
+├── residuals_vs_predicted.png
+└── residual_distribution.png
 ```
 
 ## 📊 Dataset
