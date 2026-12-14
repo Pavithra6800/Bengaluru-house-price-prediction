@@ -1,137 +1,139 @@
-# Bengaluru House Price Prediction 🏠
+# 🏠 Bengaluru House Price Prediction
 
-A machine learning project that predicts estimated house prices in Bengaluru using Python, Pandas, NumPy, Scikit-learn, Random Forest Regression, and Streamlit.
+A Machine Learning project that predicts house prices in Bengaluru based on property details such as location, area type, total square feet, number of bedrooms and bathrooms.
+
+## 🚀 Live Demo
+
+Try the deployed application here:
+
+**[Bengaluru House Price Prediction – Live App](https://bengaluru-house-price-predictionutmsourcechatgptcom-an3tbiz4nc.streamlit.app/)**
+
+Enter property details and get an estimated house price instantly!
 
 ## 📌 Project Overview
 
-This project predicts the estimated price of a house in Bengaluru based on property details such as location, area type, total square footage, number of bedrooms, and bathrooms.
+The objective of this project is to build a Machine Learning model that estimates house prices in Bengaluru using historical housing data.
 
-A **Random Forest Regressor** is used to train the machine learning model. A Streamlit web application provides a simple interface where users can enter property details and receive estimated house prices.
+The project includes data cleaning, exploratory data analysis, feature engineering, model training, hyperparameter tuning, model evaluation and deployment using Streamlit.
 
 ## 🎯 Project Objectives
 
-- Explore and understand real-world housing data.
-- Clean and preprocess housing data.
-- Perform exploratory data analysis (EDA).
-- Build a machine learning model using Random Forest Regression.
-- Improve model performance through hyperparameter tuning.
-- Analyse prediction errors and feature importance.
-- Develop an interactive web application using Streamlit.
+- Analyse Bengaluru housing data.
+- Clean missing, duplicate and inconsistent values.
+- Convert property size and square feet values into numerical features.
+- Handle categorical variables such as location and area type.
+- Train a Random Forest Regression model.
+- Evaluate model performance using MAE and R².
+- Deploy the trained model as an interactive web application.
 
 ## 🛠️ Technologies Used
 
-- **Python** – Programming language
-- **Pandas** – Data manipulation and preprocessing
-- **NumPy** – Numerical operations
-- **Matplotlib** – Data visualization and residual plots
-- **Scikit-learn** – Machine learning and model evaluation
-- **Random Forest Regressor** – Prediction algorithm
-- **Streamlit** – Web application interface
-- **Joblib** – Saving and loading the trained model
-- **Git and GitHub** – Version control and project hosting
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Streamlit
+- Joblib
+- Git and GitHub
 
 ## 📂 Project Structure
 
 ```text
-house_price_prediction/
+Bengaluru-house-price-prediction/
 │
 ├── data/
 │   └── Bengaluru_House_Data.csv
 │
 ├── app.py
-├── house_price_utils.py
 ├── train_house_price_model.py
+├── house_price_utils.py
+├── house_price_model.joblib
 ├── requirements.txt
 ├── README.md
-└── .gitignore
+│
+└── residuals_vs_predicted.png
+    residual_distribution.png
 ```
-
-The trained model file `house_price_model.joblib` is generated after running the training script and is ignored by Git.
 
 ## 📊 Dataset
 
-The project uses a Bengaluru housing dataset containing information about residential properties.
+The project uses the Bengaluru House Price dataset.
 
-The original dataset contains **13,320 records and 9 columns**.
+- Original dataset: 13,320 rows
+- Original features: 9 columns
+- Dataset contains property details such as location, size, total square feet, bathrooms, balconies and price.
 
-Important features include:
+## 🧹 Data Cleaning and Preprocessing
 
-- Location
-- Area type
-- Total square footage
-- Number of bedrooms (BHK)
-- Number of bathrooms
-- House price
+The following preprocessing steps were performed:
 
-The dataset is stored in the `data/` directory.
+- Removed duplicate records.
+- Handled missing values.
+- Converted BHK values into numerical values.
+- Converted square feet ranges and other area units into numerical square feet.
+- Removed invalid property records.
+- Handled rare locations.
+- Investigated price-per-square-foot outliers.
+- Prepared numerical and categorical features for model training.
 
-## ⚙️ Data Cleaning and Preprocessing
+## 🤖 Machine Learning Workflow
 
-The following preprocessing steps are performed:
-
-- Removing duplicate records.
-- Handling missing values.
-- Converting square footage values and different area units into numerical square feet.
-- Extracting the number of bedrooms from the size column.
-- Converting numerical columns into appropriate data types.
-- Removing invalid or implausible property records.
-- Grouping less frequent locations into an "Other" category.
-
-## 🧠 Machine Learning Workflow
-
-1. Load the housing dataset.
-2. Explore and analyse the dataset.
-3. Clean and preprocess the data.
-4. Prepare input features and the target variable.
-5. Split the dataset into training and testing sets.
-6. Apply preprocessing using Scikit-learn pipelines.
-7. Train a Random Forest Regression model.
-8. Perform hyperparameter tuning using RandomizedSearchCV.
-9. Evaluate the model using MAE and R².
-10. Analyse feature importance and prediction errors.
-11. Save the trained model using Joblib.
-12. Use the saved model in the Streamlit application.
+1. Loaded and explored the dataset.
+2. Cleaned and preprocessed the data.
+3. Selected relevant features.
+4. Split the dataset into training and testing sets.
+5. Built a preprocessing and Random Forest Regression pipeline.
+6. Compared the model against a baseline Dummy Regressor.
+7. Performed hyperparameter tuning using RandomizedSearchCV.
+8. Evaluated predictions using MAE and R².
+9. Analysed prediction errors and residuals.
+10. Saved the trained model using Joblib.
+11. Developed and deployed an interactive Streamlit application.
 
 ## 📈 Model Performance
 
-The final tuned Random Forest model achieved the following results on the held-out test dataset:
+The tuned Random Forest model achieved the following results:
 
-| Evaluation Metric | Result |
+| Metric | Result |
 |---|---:|
 | Mean Absolute Error (MAE) | 32.85 lakhs |
 | R² Score | 0.499 |
 | Best Cross-Validation MAE | 33.54 lakhs |
 | Baseline MAE | 73.65 lakhs |
+| MAE Improvement over Baseline | 55.4% |
 
-**Note:** The R² score indicates that the model explains approximately 49.9% of the variation in house prices on the test dataset. MAE represents the average absolute prediction error in lakhs.
+### Understanding the Results
 
-The tuned model reduced MAE by approximately 55.40% compared with the baseline model.
+- **MAE:** The model's average absolute prediction error is approximately ₹32.85 lakhs.
+- **R² Score:** The model explains approximately 49.9% of the variation in the test dataset.
+- **Baseline Comparison:** The tuned model reduced MAE by approximately 55.4% compared with the baseline model.
 
-These results are based on the current dataset and test split. Predictions are estimates, not guaranteed market prices.
+These results are from the model evaluation performed during development. Predictions are estimates and not guaranteed market prices.
 
-## 🔍 Model Analysis
+## 🌐 Streamlit Web Application
 
-The project also includes:
+The interactive application allows users to:
 
-- Price per square foot analysis.
-- Outlier investigation using the IQR method.
-- Feature importance analysis.
-- Actual versus predicted price comparison.
-- Residual analysis.
-- Prediction error analysis by area type and property size.
-- Residual visualization using Matplotlib.
+- Select a Bengaluru location.
+- Choose the area type.
+- Enter the number of bedrooms (BHK).
+- Enter the number of bathrooms.
+- Enter the total area in square feet.
+- Get an estimated house price.
 
-These analyses help understand model behaviour and identify areas for improvement.
+The application uses the saved trained model to generate predictions.
 
-## 🚀 Installation and Setup
+## 💻 How to Run the Project Locally
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Pavithra-web68/Bengaluru-house-price-prediction.git
+git clone https://github.com/Pavithra6800/Bengaluru-house-price-prediction.git
 ```
 
-### 2. Open the project folder
+### 2. Navigate to the project folder
 
 ```bash
 cd Bengaluru-house-price-prediction
@@ -143,65 +145,68 @@ cd Bengaluru-house-price-prediction
 python -m venv .venv
 ```
 
-### 4. Activate the virtual environment on Windows
+### 4. Activate the virtual environment
+
+For Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-### 5. Install the required packages
+### 5. Install dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## ▶️ How to Run the Project
-
-### Step 1: Train the machine learning model
+### 6. Train the Machine Learning model
 
 ```bash
 python train_house_price_model.py
 ```
 
-This runs the training and evaluation process and saves the trained model as `house_price_model.joblib`.
-
-### Step 2: Start the Streamlit application
+### 7. Run the Streamlit application
 
 ```bash
 python -m streamlit run app.py
 ```
 
-Open the local URL displayed in the terminal to use the application.
+Open the local URL displayed in your terminal.
 
-## 🌱 Learning Outcomes
+## 📚 Key Learning Outcomes
 
 Through this project, I gained practical experience in:
 
-- Python programming and data manipulation.
-- Data cleaning and preprocessing.
-- Exploratory data analysis.
-- Supervised machine learning.
+- Data cleaning and preprocessing using Pandas.
+- Exploratory Data Analysis.
+- Feature engineering.
+- Categorical encoding.
+- Machine Learning pipelines.
 - Random Forest Regression.
 - Hyperparameter tuning.
-- Model evaluation using regression metrics.
-- Feature importance and residual analysis.
-- Building interactive applications using Streamlit.
-- Managing projects using Git and GitHub.
+- Model evaluation using MAE and R².
+- Prediction error and residual analysis.
+- Saving and loading ML models using Joblib.
+- Building web applications using Streamlit.
+- Version control using Git and GitHub.
+- Deploying Machine Learning applications.
 
 ## 🔮 Future Improvements
 
 - Experiment with additional regression algorithms.
-- Improve feature engineering and data quality.
-- Explore additional property-related features.
-- Improve prediction performance.
-- Deploy the application online.
+- Improve model performance through further feature engineering.
+- Explore additional housing-related features.
+- Improve prediction reliability for different locations.
+- Enhance the Streamlit application interface.
 
 ## 👩‍💻 Author
 
-**Pavithra Daddali**
+**Pavithra**
 
-GitHub: [Pavithra-web68](https://github.com/Pavithra-web68)
+B.Tech – Artificial Intelligence and Machine Learning
+
+GitHub: [Pavithra6800](https://github.com/Pavithra6800)
 
 ---
 
-⭐ If you find this project useful, consider giving the repository a star.
+⭐ If you find this project interesting, feel free to explore the repository and try the live application!
